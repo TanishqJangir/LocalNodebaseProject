@@ -13,6 +13,7 @@ import { openAiChannel } from "./channels/openai";
 import { anthropicChannel } from "./channels/anthropic";
 import { discordChannel } from "./channels/discord";
 import { slackChannel } from "./channels/slack";
+import { googleSheetsChannel } from "./channels/google-sheets";
 
 
 
@@ -46,6 +47,7 @@ export const executeWorkflow = inngest.createFunction(
       anthropicChannel(),
       discordChannel(),
       slackChannel(),
+      googleSheetsChannel(),
     ]
   },
   async ({ event, step, publish }) => {

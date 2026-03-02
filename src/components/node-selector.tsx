@@ -49,7 +49,6 @@ const triggerNodes: NodeTypeOption[] = [
         description: "Runs the flow when a Stripe event is captured.",
         icon: "/logos/stripe.svg",
     },
-    
 ];
 
 
@@ -89,6 +88,12 @@ const executionNodes: NodeTypeOption[] = [
         label: "Slack",
         description: "Send a message to Slack",
         icon: "/logos/slack.svg",
+    },
+    {
+        type: NodeType.GOOGLE_SHEETS,
+        label: "Google Sheets",
+        description: "Read or append rows in a Google Sheet.",
+        icon: "/logos/googlesheets.svg",
     },
 ];
 
