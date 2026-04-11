@@ -10,7 +10,8 @@
     "ngrok:dev": "ngrok http --url=deliverable-thora-necessitously.ngrok-free.dev 3000",
     "format": "biome format --write",
     "inngest:dev": "inngest-cli dev",
-    "dev:all": "mprocs"
+    "dev:all": "concurrently --names \"next,inngest\" --prefix-colors \"cyan,magenta\" \"npm run dev\" \"npm run inngest:dev\"",
+    "trigger:google-form": "node -e \"const workflowId = process.argv[1]; if(!workflowId){console.error('Usage: npm run trigger:google-form -- <workflowId>');process.exit(1);} fetch('http://localhost:3000/api/webhooks/google-form?workflowId='+workflowId,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({formId:'test-form-id',formTitle:'Test Form',responseId:'test-response-'+Date.now(),timestamp:new Date().toISOString(),respondentEmail:'test@example.com',responses:{'Name':'Test User','Email':'test@example.com','Message':'This is a local test submission'}})}).then(r=>r.json()).then(d=>console.log('✅ Google Form trigger sent:',JSON.stringify(d,null,2))).catch(e=>console.error('❌ Error:',e.message));\" --"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^2.0.54",
@@ -53,6 +54,7 @@
     "@trpc/client": "^11.9.0",
     "@trpc/server": "^11.9.0",
     "@trpc/tanstack-react-query": "^11.9.0",
+    "@types/nodemailer": "^8.0.0",
     "@xyflow/react": "^12.10.0",
     "ai": "^5.0.60",
     "better-auth": "^1.4.18",
@@ -74,6 +76,7 @@
     "next": "15.5.9",
     "next-themes": "^0.4.6",
     "ngrok": "^5.0.0-beta.2",
+    "nodemailer": "^8.0.5",
     "nuqs": "^2.7.1",
     "random-word-slugs": "^0.1.7",
     "react": "19.1.0",
@@ -98,6 +101,7 @@
     "@types/react": "^19.2.13",
     "@types/react-dom": "^19.2.3",
     "@types/toposort": "^2.0.7",
+    "concurrently": "^9.2.1",
     "inngest-cli": "^1.16.2",
     "mprocs": "^0.7.3",
     "prisma": "^6.19.2",
